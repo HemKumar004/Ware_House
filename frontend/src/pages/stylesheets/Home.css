@@ -1,0 +1,104 @@
+
+.dashboard-container {
+    padding: 20px;
+}
+
+.title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.stats-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    min-width: 160px;
+    text-align: center;
+    box-shadow: 0 0 10px #0005;
+}
+
+.stat-card h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #bbb;
+}
+
+.stat-card p {
+    font-size: 22px;
+    margin: 0;
+    font-weight: bold;
+    color: #4ea7ff;
+}
+
+.chart-title {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.pie-chart-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.pie-chart {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 0 10px #0004;
+}
+
+.legend-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.legend-list li {
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.legend-color {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.section-title {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.lowstock-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lowstock-list li {
+    background: #111;
+    color: #eee;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.loading {
+    font-size: 18px;
+}
+
+.error {
+    color: red;
+}

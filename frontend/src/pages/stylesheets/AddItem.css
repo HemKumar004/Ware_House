@@ -1,0 +1,37 @@
+.add-item-container {
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    width: 400px;
+    background: #111;
+    color: white;
+}
+
+.add-item-container h2 {
+    margin-bottom: 16px;
+}
+
+.add-item-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: 1px solid #666;
+    background: #222;
+    color: white;
+}
+
+.add-item-form button {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.add-item-form button:hover {
+    background: #23923d;
+}
