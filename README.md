@@ -1,43 +1,54 @@
 📦 Mini Warehouse Item Tracker
 
-A full-stack warehouse management system built using React (Vite) for the frontend and Node.js + Express + MongoDB for the backend.
+A full-stack warehouse management system built using React (Frontend) and Node.js + Express + MongoDB (Backend).
+The system allows CRUD operations for items, LRU-based smart suggestions, JWT authentication, a dashboard with charts, and real-time low-quantity alerts.
 
-The project provides CRUD operations, stock monitoring, LRU-based Smart Suggestions, and a dashboard with visual insights.
+🚀 Features
+🔐 JWT Authentication
 
-🚀 Tech Stack
-Frontend
+Users must log in using a JWT-based login system.
 
-React v18
+Token is stored in localStorage.
 
-React DOM
+Protected routes require valid JWT.
 
-Vite
+📊 Dashboard
 
-CSS (no Bootstrap, no Material UI)
+Displays:
 
-React Chart.js 2 (for Pie Charts)
+Total Items
 
-Backend
+Low Stock Count
 
-Node.js + Express.js
+Recently Restocked Items
 
-MongoDB + Mongoose
+Pie Chart showing highest stock quantity items
 
-JSON Web Token (JWT)
+🧠 Smart Suggestion Logic (LRU Based)
 
-Custom LRU Cache Logic
+Every time a user updates an item, the item is added to the LRU Cache.
 
-📁 Folder Structure
-Frontend
+Recently updated items appear in the LRU History section.
+
+Items with quantity < 10 automatically appear under Low Stock Alerts.
+
+🎨 Creative Feature
+
+A custom CSS-based Bar/Pie chart to show product category distribution without using Material UI / Bootstrap.
+
+Fully responsive sidebar for navigation.
+
+📁 Project Folder Structure
+Frontend Structure
 frontend/
 ├── public
 │   └── index.html
 │
 ├── src
-│   ├── assets/
-│   │   └── (images, icons)
+│   ├── assets
+│   │   └── (images / icons)
 │   │
-│   ├── components/
+│   ├── components
 │   │   ├── AddItem.jsx
 │   │   ├── Dashboard.jsx
 │   │   ├── Home.jsx
@@ -47,10 +58,10 @@ frontend/
 │   │   ├── Sidebar.jsx
 │   │   └── UpdateItem.jsx
 │   │
-│   ├── pages/
-│   │   └── (optional routing pages)
+│   ├── pages
+│   │   └── (optional)
 │   │
-│   ├── stylesheets/
+│   ├── stylesheets
 │   │   ├── AddItem.css
 │   │   ├── Dashboard.css
 │   │   ├── Home.css
@@ -69,120 +80,143 @@ frontend/
 ├── vite.config.js
 └── README.md
 
-Backend
+Backend Structure
 backend/
 ├── db/
-│   └── connection.js            (MongoDB connection)
+│   └── connection.js           (MongoDB connection)
 │
 ├── middleware/
-│   └── authMiddleware.js        (JWT verification)
+│   └── authMiddleware.js       (JWT verification)
 │
 ├── models/
-│   └── Item.js                  (Mongoose schema)
+│   └── Item.js                 (Mongoose schema)
 │
 ├── routes/
-│   ├── auth.js                  (Login API)
-│   ├── items.js                 (CRUD APIs for items)
-│   └── lru.js                   (LRU cache suggestion API)
+│   ├── auth.js                 (Login API)
+│   ├── items.js                (CRUD APIs for items)
+│   └── lru.js                  (LRU cache suggestion API)
 │
 ├── utils/
-│   └── lruCache.js              (LRU cache logic)
+│   └── lruCache.js             (LRU cache logic)
 │
-├── server.js                    (Main Express server)
+├── server.js                   (Main Express server)
 ├── package.json
 ├── package-lock.json
-└── .env                         (Environment variables)
+└── .env                        (Environment variables)
 
-⚙️ Setup Instructions
-Frontend Setup
+🛠 Setup Instructions
+1️⃣ Clone the Repository
+git clone https://github.com/HemKumar004/Ware_House.git
+
+2️⃣ Frontend Setup
 cd frontend
 npm install
 
-Install React + React DOM
-npm install react react-dom
+React version used
+"react": "^18.2.0"
 
-Run the frontend
+React-DOM installation command
+npm install react-dom
+
+Run Frontend
 npm run dev
 
-Backend Setup
+3️⃣ Backend Setup
 cd backend
 npm install
 node server.js
 
-🧠 Smart Suggestion Logic (LRU-Based)
 
-Your Smart Suggestion system uses an LRU Cache (Least Recently Used) approach to track recently updated items.
+MongoDB connection is already written inside the code, so you do NOT need to mention the url in .env file.
 
-✅ How it works:
-
-Whenever a user updates stock quantity, the item is added to the LRU cache.
-
-The LRU cache stores a limited history (example: last 5 updated items).
-
-Most recently updated items appear first in the Smart Suggestion panel.
-
-If the cache is full, the oldest entry is automatically removed.
-
-The LRU suggestion endpoint (/lru/suggestions) provides the ordered list to the frontend.
-
-🧰 Purpose:
-
-Helps warehouse managers see which items were updated recently.
-
-Useful for tracking frequently changing stock.
-
-⚠️ Low Stock Alerts (Smart Auto Detection)
-
-The system automatically checks:
-
-if (item.quantity < 10)
+🔑 Default Login Credentials
+User ID: a
+Password: a
 
 
-Then the item is:
+These are used for JWT login.
 
-Added to Low Stock Alert
+🧠 Smart Suggestion Logic (LRU + Alerts)
+🧠 Smart Suggestion Logic (LRU Based)
 
-Displayed on the Home Page
+This project includes an LRU (Least Recently Used) Cache to track stock item usage patterns.
 
-Highlighted in red inside the dashboard
+How it works:
 
-This happens automatically whenever:
+Whenever you update an item, it is added to the LRU Cache history.
 
-Items are created
+The most recently updated items stay at the top of the LRU list.
 
-Items are updated
+The least recently updated items move to the end.
 
-Dashboard reloads
+When the cache reaches maximum size, it automatically removes the oldest item.
 
-📊 High Stock Quantity Pie Chart (Home Page)
-
-In the dashboard (Home Page):
-
-Items with highest quantities are used to build a Pie Chart.
-
-Chart.js visualizes:
-
-Item names
-
-Their available stock
-
-Helps quickly identify which items have maximum inventory.
-
-✨ Creative Feature (You Mentioned)
-LRU Smart Suggestion Panel
-
-You added a special UI component that displays:
+The frontend displays the Smart Suggestions section showing:
 
 Recently updated items
 
-Ordered by most recent → least recent
+Items to check for reorder
 
-Powered by LRU logic on the backend
+Quick access to frequently edited products
 
-This makes your application smarter than a normal CRUD system.
+This provides intelligent insights based on user activity.
+⚠️ Low Stock Alert (Smart Suggestion Feature)
 
-📸 (Optional) Screenshots
+The system automatically checks:
 
-You can insert images like this:
+if quantity < 10 → show in LOW STOCK ALERT section
 
-![Dashboard Screenshot](./src/assets/dashboard.png)
+
+Displayed on the Home Page under:
+
+🔴 Low Quantity Warnings
+
+⚠️ Items that need immediate restock
+
+📊 Home Page Pie Chart (High Stock Items)
+
+The Home page displays a Pie Chart showing the items with highest stock quantity.
+
+Logic:
+
+Fetch all items from backend
+
+Sort them in descending order by quantity
+
+Select the top 5 items
+
+Display them in a colorful pie chart
+
+This helps quickly visualize strongest inventory items.
+
+🔐 JWT Authentication Flow
+
+User logs in with userid and password.
+
+Backend checks credentials and generates a JWT.
+
+Token is returned and stored in localStorage.
+
+All protected routes include:
+
+Authorization: Bearer <token>
+
+
+authMiddleware.js validates token and allows access.
+
+📸 UI Screenshots
+Home
+<img width="1895" height="1041" alt="image" src="https://github.com/user-attachments/assets/4327f046-9b69-4033-b101-ec24997fe659" />
+ItemList
+<img width="1649" height="823" alt="image" src="https://github.com/user-attachments/assets/cb547374-29a3-43d7-a449-ee763d0fb80d" />
+AddItem
+<img width="1900" height="1033" alt="image" src="https://github.com/user-attachments/assets/d05584dd-7ad1-4d32-97eb-780d4836b9ea" />
+udated items
+<img width="1919" height="981" alt="image" src="https://github.com/user-attachments/assets/23f63cbc-2ad5-4d69-b6fa-ee9ec269856b" />
+LRU
+<img width="1919" height="1024" alt="image" src="https://github.com/user-attachments/assets/6aaefa8f-3c4f-4bcc-af98-0696ac98ff95" />
+
+
+
+
+
