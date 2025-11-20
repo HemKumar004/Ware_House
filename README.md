@@ -41,14 +41,14 @@ Fully responsive sidebar for navigation.
 📁 Project Folder Structure
 Frontend Structure
 frontend/
-├── public
+├── public/
 │   └── index.html
 │
-├── src
-│   ├── assets
+├── src/
+│   ├── assets/
 │   │   └── (images / icons)
 │   │
-│   ├── components
+│   ├── components/
 │   │   ├── AddItem.jsx
 │   │   ├── Dashboard.jsx
 │   │   ├── Home.jsx
@@ -58,10 +58,10 @@ frontend/
 │   │   ├── Sidebar.jsx
 │   │   └── UpdateItem.jsx
 │   │
-│   ├── pages
+│   ├── pages/
 │   │   └── (optional)
 │   │
-│   ├── stylesheets
+│   ├── stylesheets/
 │   │   ├── AddItem.css
 │   │   ├── Dashboard.css
 │   │   ├── Home.css
@@ -83,26 +83,26 @@ frontend/
 Backend Structure
 backend/
 ├── db/
-│   └── connection.js           (MongoDB connection)
+│   └── connection.js      (MongoDB connection)
 │
 ├── middleware/
-│   └── authMiddleware.js       (JWT verification)
+│   └── authMiddleware.js  (JWT verification)
 │
 ├── models/
-│   └── Item.js                 (Mongoose schema)
+│   └── Item.js            (Mongoose schema)
 │
 ├── routes/
-│   ├── auth.js                 (Login API)
-│   ├── items.js                (CRUD APIs for items)
-│   └── lru.js                  (LRU cache suggestion API)
+│   ├── auth.js            (Login API)
+│   ├── items.js           (CRUD APIs for items)
+│   └── lru.js             (LRU cache suggestion API)
 │
 ├── utils/
-│   └── lruCache.js             (LRU cache logic)
+│   └── lruCache.js        (LRU cache logic)
 │
-├── server.js                   (Main Express server)
+├── server.js              (Main Express server)
 ├── package.json
 ├── package-lock.json
-└── .env                        (Environment variables)
+└── .env                   (Environment variables)
 
 🛠 Setup Instructions
 1️⃣ Clone the Repository
